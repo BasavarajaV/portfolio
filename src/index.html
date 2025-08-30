@@ -32,6 +32,32 @@
       
       <!-- Project-specific styles -->
       <style>
+        /* Consistent menu item sizing */
+        .main-menu-link {
+          min-width: 100px;
+          height: 44px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0 8px;
+          border-radius: 9999px;
+          font-weight: 500;
+          transition: all 0.3s cubic-bezier(.4,0,.2,1);
+        }
+        .main-menu-link:not(.github-profile):hover {
+          color: #4ade80;
+        }
+        .github-profile {
+          font-weight: bold;
+          color: #fff;
+          background: transparent;
+        }
+        .github-profile:hover {
+          background: #1f2937;
+          color: #fff;
+          box-shadow: 0 2px 8px 0 rgba(0,0,0,0.08);
+          transform: scale(1.05);
+        }
         /* Base styles */
         :root {
           --primary-color: #000000;
@@ -153,12 +179,13 @@
         <mountpoint><div id="RolloutPageContent"><nav id="header" class="bg-black text-white p-4 fixed w-full z-50 shadow-lg">
     <div class="container mx-auto flex justify-between items-center">
         <a href="#" class="text-2xl font-bold text-green-400">Basavaraja</a>
-        <div class="hidden md:flex space-x-6">
-            <a href="#skills" class="hover:text-green-400 transition duration-300">Skills</a>
-            <a href="#experience" class="hover:text-green-400 transition duration-300">Experience</a>
-            <a href="#projects" class="hover:text-green-400 transition duration-300">Projects</a>
-            <a href="#education" class="hover:text-green-400 transition duration-300">Education</a>
-            <a href="#contact" class="hover:text-green-400 transition duration-300">Contact</a>
+        <div class="hidden md:flex space-x-4 justify-end w-full">
+            <a href="https://github.com/BasavarajaV" target="_blank" rel="noopener noreferrer" class="main-menu-link github-profile">GitHub Profile</a>
+            <a href="#skills" class="main-menu-link">Skills</a>
+            <a href="#experience" class="main-menu-link">Experience</a>
+            <a href="#projects" class="main-menu-link">Projects</a>
+            <a href="#education" class="main-menu-link">Education</a>
+            <a href="#contact" class="main-menu-link" style="margin-right:0;">Contact</a>
         </div>
         <div class="md:hidden">
             <button id="mobile-menu-button" class="text-white focus:outline-none">
@@ -170,6 +197,7 @@
     </div>
     <div id="mobile-menu" class="hidden md:hidden bg-black mt-2">
         <a href="#skills" class="block py-2 px-4 text-sm hover:bg-gray-800">Skills</a>
+        <a href="https://github.com/BasavarajaV" target="_blank" rel="noopener noreferrer" class="block py-2 px-4 text-sm bg-gray-800 hover:bg-gray-700 text-white font-bold rounded-full transition duration-300 ease-in-out transform hover:scale-105">GitHub Profile</a>
         <a href="#experience" class="block py-2 px-4 text-sm hover:bg-gray-800">Experience</a>
         <a href="#projects" class="block py-2 px-4 text-sm hover:bg-gray-800">Projects</a>
         <a href="#education" class="block py-2 px-4 text-sm hover:bg-gray-800">Education</a>
@@ -718,6 +746,7 @@
         </div>
 
         <div class="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 mb-4 md:mb-0">
+            
             <a href="#skills" class="hover:text-green-400 transition duration-300">Skills</a>
             <a href="#experience" class="hover:text-green-400 transition duration-300">Experience</a>
             <a href="#projects" class="hover:text-green-400 transition duration-300">Projects</a>
