@@ -58,6 +58,10 @@
           box-shadow: 0 2px 8px 0 rgba(0,0,0,0.08);
           transform: scale(1.05);
         }
+        [x-cloak] {
+          display: none !important;
+        }
+
         /* Base styles */
         :root {
           --primary-color: #000000;
@@ -231,7 +235,7 @@
         });
     });
 </script>
-<section id="hero" class="relative bg-black text-white h-screen flex items-center justify-center overflow-hidden pt-16">
+<section id="hero" class="relative bg-black text-white h-screen flex items-center justify-center overflow-hidden pt-16" x-data="{ contactOpen: false }" @keydown.escape.window="contactOpen = false">
     <div class="absolute inset-0 z-0">
         <!-- <img src="https://images.unsplash.com/photo-1701170645257-8345722edf47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8MXx8bWluaW1hbGlzdCUyNTIwdGVjaCUyNTIwYmFja2dyb3VuZHxlbnwxfDB8fHwxNzUyNzY5MTQzfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Minimalist tech background with 2024" class="w-full h-full object-cover opacity-30"> -->
         <img src="./images/41d53927-fc6d-46ae-a1c5-1ee03ca04526.jpeg" alt="Minimalist tech background with 2025" class="w-full h-full object-cover opacity-30">
@@ -239,10 +243,8 @@
     <div class="relative z-10 text-center px-4">
         <h1 class="text-5xl md:text-7xl font-extrabold text-green-400 mb-4 animate-fade-in-up">Basavaraja</h1>
         <p class="text-2xl md:text-4xl font-semibold text-gray-200 mb-6 animate-fade-in-up animation-delay-200">Software Engineer (Backend Developer)</p>
-        <p class="text-lg md:text-xl text-gray-300 max-w-4xl px-6 mx-auto mb-8 animate-fade-in-up animation-delay-400">
-            <span id="experience-duration"></span> of experience in Node.js, Express, JavaScript, and MongoDB.<br>
-            <span class="block my-2"></span>
-            Delivering scalable solutions across Entertainment, CRM, and e-commerce.
+        <p class="text-lg md:text-xl text-gray-300 max-w-4xl px-6 mx-auto mb-8 animate-fade-in-up animation-delay-400 text-left md:text-justify">
+            Backend Developer with <span id="experience-duration" class="font-bold text-green-400"></span> of experience building scalable backend applications using Node.js, Express.js, JavaScript/TypeScript, MongoDB and Microservices. Experienced in REST API development, third-party integrations, asynchronous processing and complex data workflows across <span class="font-bold text-green-400">Banking, Entertainment, CRM and E-commerce domains.</span> Currently contributing to digital account onboarding solutions for Emirates NBD, with hands-on experience in Redis, RabbitMQ, Elasticsearch, Docker, AWS and CI/CD environments.
         </p>
         <script>
           function updateExperienceDuration() {
@@ -258,9 +260,88 @@
           }
           updateExperienceDuration();
         </script>
-        <a href="#contact" class="inline-block bg-green-500 hover:bg-green-600 text-black font-bold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105 animate-fade-in-up animation-delay-600">
-            Get in Touch
-        </a>
+        <div class="max-w-4xl px-6 mx-auto flex justify-center md:justify-start">
+            <button type="button" @click="contactOpen = true" class="inline-block bg-green-500 hover:bg-green-600 text-black font-bold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105 animate-fade-in-up animation-delay-600">
+                Get in Touch
+            </button>
+        </div>
+    </div>
+
+    <!-- Get in Touch popup -->
+    <div
+        x-show="contactOpen"
+        x-cloak
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm px-4"
+        @click.self="contactOpen = false"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-popup-title"
+    >
+        <div
+            x-show="contactOpen"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            class="relative bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl w-full max-w-sm p-8 text-left"
+        >
+            <button
+                type="button"
+                @click="contactOpen = false"
+                aria-label="Close"
+                class="absolute top-4 right-4 text-gray-400 hover:text-white transition"
+            >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <h3 id="contact-popup-title" class="text-2xl font-bold text-green-400 mb-1">Let's Connect</h3>
+            <p class="text-gray-400 text-sm mb-6">Reach out through any of these:</p>
+
+            <div class="space-y-4">
+                <div class="flex items-center justify-between gap-3 bg-gray-800/60 rounded-lg px-4 py-3" x-data="{ copied: false }">
+                    <div class="min-w-0">
+                        <p class="text-xs text-gray-400">Email</p>
+                        <a href="mailto:basavaraja.v.kumbar@gmail.com" class="text-green-400 font-medium truncate block hover:underline">basavaraja.v.kumbar@gmail.com</a>
+                    </div>
+                    <button type="button" @click="navigator.clipboard.writeText('basavaraja.v.kumbar@gmail.com'); copied = true; setTimeout(() => copied = false, 1500)" class="shrink-0 text-gray-400 hover:text-green-400 transition" aria-label="Copy email">
+                        <svg x-show="!copied" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        <svg x-show="copied" x-cloak class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 bg-gray-800/60 rounded-lg px-4 py-3" x-data="{ copied: false }">
+                    <div class="min-w-0">
+                        <p class="text-xs text-gray-400">Phone</p>
+                        <a href="tel:+918050881096" class="text-green-400 font-medium block hover:underline">+91 8050881096</a>
+                    </div>
+                    <button type="button" @click="navigator.clipboard.writeText('+918050881096'); copied = true; setTimeout(() => copied = false, 1500)" class="shrink-0 text-gray-400 hover:text-green-400 transition" aria-label="Copy phone number">
+                        <svg x-show="!copied" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        <svg x-show="copied" x-cloak class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3 bg-gray-800/60 rounded-lg px-4 py-3">
+                    <div class="min-w-0">
+                        <p class="text-xs text-gray-400">Location</p>
+                        <p class="text-gray-200 font-medium">Marathalli, Bengaluru</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://github.com/BasavarajaV" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex w-full items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                <i class="fa-brands fa-github"></i> GitHub Profile
+            </a>
+        </div>
     </div>
 </section>
 <section id="skills" class="bg-black text-white py-16 px-4">
