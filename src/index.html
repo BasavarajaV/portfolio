@@ -240,30 +240,35 @@
         <!-- <img src="https://images.unsplash.com/photo-1701170645257-8345722edf47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8MXx8bWluaW1hbGlzdCUyNTIwdGVjaCUyNTIwYmFja2dyb3VuZHxlbnwxfDB8fHwxNzUyNzY5MTQzfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Minimalist tech background with 2024" class="w-full h-full object-cover opacity-30"> -->
         <img src="./images/41d53927-fc6d-46ae-a1c5-1ee03ca04526.jpeg" alt="Minimalist tech background with 2025" class="w-full h-full object-cover opacity-30">
     </div>
-    <div class="relative z-10 text-center px-4">
-        <h1 class="text-5xl md:text-7xl font-extrabold text-green-400 mb-4 animate-fade-in-up">Basavaraja</h1>
-        <p class="text-2xl md:text-4xl font-semibold text-gray-200 mb-6 animate-fade-in-up animation-delay-200">Software Engineer (Backend Developer)</p>
-        <p class="text-lg md:text-xl text-gray-300 max-w-4xl px-6 mx-auto mb-8 animate-fade-in-up animation-delay-400 text-left md:text-justify">
-            Backend Developer with <span id="experience-duration" class="font-bold text-green-400"></span> of experience building scalable backend applications using Node.js, Express.js, JavaScript/TypeScript, MongoDB and Microservices. Experienced in REST API development, third-party integrations, asynchronous processing and complex data workflows across <span class="font-bold text-green-400">Banking, Entertainment, CRM and E-commerce domains.</span> Currently contributing to digital account onboarding solutions for Emirates NBD, with hands-on experience in Redis, RabbitMQ, Elasticsearch, Docker, AWS and CI/CD environments.
-        </p>
-        <script>
-          function updateExperienceDuration() {
-            const startDate = new Date('2021-01-04T00:00:00');
-            const now = new Date();
-            let years = now.getFullYear() - startDate.getFullYear();
-            let months = now.getMonth() - startDate.getMonth();
-            if (months < 0) {
-              months += 12;
-              years--;
-            }
-            document.getElementById('experience-duration').textContent = `${years} years, ${months} months`;
-          }
-          updateExperienceDuration();
-        </script>
-        <div class="max-w-4xl px-6 mx-auto flex justify-center md:justify-start">
-            <button type="button" @click="contactOpen = true" class="inline-block bg-green-500 hover:bg-green-600 text-black font-bold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105 animate-fade-in-up animation-delay-600">
-                Get in Touch
-            </button>
+    <div class="relative z-10 px-4 w-full max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center gap-10 md:gap-16 text-center md:text-left">
+        <div class="flex-1">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-green-400 mb-4 animate-fade-in-up">Basavaraja</h1>
+            <p class="text-xl md:text-2xl font-semibold text-gray-200 mb-6 whitespace-nowrap animate-fade-in-up animation-delay-200">Software Engineer (Backend Developer)</p>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 animate-fade-in-up animation-delay-400 text-left md:text-justify">
+                Backend Developer with <span id="experience-duration" class="font-bold text-green-400"></span> of experience building scalable backend applications using Node.js, Express.js, JavaScript/TypeScript, MongoDB and Microservices. Experienced in REST API development, third-party integrations, asynchronous processing and complex data workflows across <span class="font-bold text-green-400">Banking, Entertainment, CRM and E-commerce domains.</span> Currently contributing to digital account onboarding solutions for Emirates NBD, with hands-on experience in Redis, RabbitMQ, Elasticsearch, Docker, AWS and CI/CD environments.
+            </p>
+            <script>
+              function updateExperienceDuration() {
+                const startDate = new Date('2021-01-04T00:00:00');
+                const now = new Date();
+                let years = now.getFullYear() - startDate.getFullYear();
+                let months = now.getMonth() - startDate.getMonth();
+                if (months < 0) {
+                  months += 12;
+                  years--;
+                }
+                document.getElementById('experience-duration').textContent = `${years} years, ${months} months`;
+              }
+              updateExperienceDuration();
+            </script>
+            <div class="flex justify-center md:justify-start">
+                <button type="button" @click="contactOpen = true" class="inline-block bg-green-500 hover:bg-green-600 text-black font-bold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105 animate-fade-in-up animation-delay-600">
+                    Get in Touch
+                </button>
+            </div>
+        </div>
+        <div class="flex-shrink-0 animate-fade-in-up w-50 h-50 md:w-96 md:h-[28rem] rounded-2xl border border-green-400 shadow-2xl shadow-green-500/20 overflow-hidden transition-transform duration-500 ease-out hover:scale-105 hover:shadow-green-400/40">
+            <img src="./images/my_photo_resume.jpeg" alt="Basavaraja profile photo" class="w-full h-full" style="object-fit: cover; object-position: 20% 30%; transform: scale(1.35); transform-origin: 40% 50%;">
         </div>
     </div>
 
