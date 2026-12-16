@@ -261,6 +261,17 @@
                             mobileMenu.classList.toggle('hidden');
                         });
 
+                        const backToTopButton = document.getElementById('back-to-top');
+                        const updateBackToTopVisibility = () => {
+                            backToTopButton.classList.toggle('hidden', window.scrollY <= 300);
+                        };
+
+                        window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+                        updateBackToTopVisibility();
+                        backToTopButton.addEventListener('click', () => {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        });
+
                         // Smooth scrolling for navigation links
                         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                             anchor.addEventListener('click', function (e) {
@@ -1123,6 +1134,14 @@
                         &copy; 2026 Basavaraja. All rights reserved.
                     </div>
                 </footer>
+                <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top"
+                    class="fixed bottom-6 right-6 z-40 hidden inline-flex h-12 w-12 items-center justify-center rounded-full bg-green-500 text-black shadow-lg shadow-green-500/30 transition duration-300 hover:-translate-y-1 hover:bg-green-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                            d="M12 19V5m-7 7 7-7 7 7"></path>
+                    </svg>
+                </button>
             </div>
         </mountpoint>
     </main>
