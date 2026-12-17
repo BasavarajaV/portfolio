@@ -263,6 +263,16 @@
                             mobileMenu.classList.toggle('hidden');
                         });
 
+                        document.addEventListener('click', event => {
+                            if (
+                                !mobileMenu.classList.contains('hidden') &&
+                                !mobileMenu.contains(event.target) &&
+                                !mobileMenuButton.contains(event.target)
+                            ) {
+                                mobileMenu.classList.add('hidden');
+                            }
+                        });
+
                         const backToTopButton = document.getElementById('back-to-top');
                         const updateBackToTopVisibility = () => {
                             backToTopButton.classList.toggle('hidden', window.scrollY <= 300);
