@@ -89,17 +89,19 @@
         }
 
         /* Typography */
+        html,
+        body,
         h1,
         h2,
         h3,
         h4,
         h5,
-        h6 {
-            font-family: Sora, Inter, system-ui, sans-serif;
-        }
-
-        body {
-            font-family: Inter, Inter, system-ui, sans-serif;
+        h6,
+        button,
+        input,
+        textarea,
+        select {
+            font-family: Inter, system-ui, sans-serif;
         }
 
         /* Interactive elements */
@@ -277,9 +279,13 @@
                             anchor.addEventListener('click', function (e) {
                                 e.preventDefault();
 
-                                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                                    behavior: 'smooth'
-                                });
+                                if (this.getAttribute('href') === '#') {
+                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                } else {
+                                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                                        behavior: 'smooth'
+                                    });
+                                }
 
                                 // Close mobile menu after clicking a link
                                 if (!mobileMenu.classList.contains('hidden')) {
@@ -353,7 +359,7 @@
                                         AWS</li>
                                     <li
                                         class="rounded-full border border-green-400/40 bg-gray-900/80 px-3 py-1 text-sm text-green-300 sm:text-base">
-                                        CI/CD environments.</li>
+                                        CI/CD environments</li>
                                 </ul>
                             </div>
                             <script>
@@ -460,18 +466,18 @@
                                     </button>
                                 </div>
 
-                                <div class="flex items-center gap-3 bg-gray-800/60 rounded-lg px-4 py-3">
+                                <!-- <div class="flex items-center gap-3 bg-gray-800/60 rounded-lg px-4 py-3">
                                     <div class="min-w-0">
                                         <p class="text-xs text-gray-400">Location</p>
                                         <p class="text-gray-200 font-medium">Marathalli, Bengaluru</p>
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
 
-                            <a href="https://github.com/BasavarajaV" target="_blank" rel="noopener noreferrer"
+                            <!-- <a href="https://github.com/BasavarajaV" target="_blank" rel="noopener noreferrer"
                                 class="mt-6 inline-flex w-full items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
                                 <i class="fa-brands fa-github"></i> GitHub Profile
-                            </a>
+                            </a> -->
                         </div>
                     </div>
                 </section>
@@ -1090,7 +1096,8 @@
                         <div class="mt-12">
                             <!-- <h3 class="text-2xl font-semibold text-gray-100 mb-6">Connect with me</h3> -->
                             <a href="https://github.com/BasavarajaV" target="_blank" rel="noopener noreferrer"
-                                class="inline-block bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                                class="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
                                 GitHub Profile
                             </a>
                         </div>
@@ -1113,7 +1120,7 @@
                             <a href="#contact" class="hover:text-green-400 transition duration-300">Contact</a>
                         </div>
 
-                        <div class="flex space-x-4">
+                        <!-- <div class="flex space-x-4">
                             <a href="mailto:basavaraja.v.kumbar@gmail.com"
                                 class="text-gray-400 hover:text-green-400 transition duration-300">
                                 <img src="https://images.unsplash.com/photo-1633115764265-6fb35f0654d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8MXx8bWluaW1hbCUyNTIwY29udGFjdCUyNTIwaWNvbnN8ZW58MXwwfHx8MTc1Mjg2MDg3NXww&ixlib=rb-4.1.0&q=80&w=1080"
@@ -1128,7 +1135,7 @@
                                 <img src="https://images.unsplash.com/photo-1701170645257-8345722edf47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8M3x8bWluaW1hbCUyNTIwY29udGFjdCUyNTIwaWNvbnN8ZW58MXwwfHx8MTc1Mjg2MDg3NXww&ixlib=rb-4.1.0&q=80&w=1080"
                                     alt="LinkedIn" class="w-8 h-8 rounded-full object-cover">
                             </a>
-                        </div>
+                        </div> -->
                     </div>
                     <div class="mt-8 text-center text-gray-500 text-sm">
                         &copy; 2026 Basavaraja. All rights reserved.
